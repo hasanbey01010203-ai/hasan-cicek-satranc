@@ -4,7 +4,7 @@ const temizAd = (s) => String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, 
 
 // ---------- kayıt: bu cihazda durur; Claude hesabı varsa kişiye özel buluta da yazılır
 const AYAR0 = { renk: 'bordo', takim: 'klasik', ucb: false, ses: true, anim: true, nokta: true, koord: true, cubuk: false, vezir: false, harf: 'tr', otoCevir: true };
-const save = { v: 1, t: 0, ad: '', kimlik: '', giris: 0, puan: 800, enPuan: 800, mac: 0, g: 0, b: 0, m: 0, seri: 0, enSeri: 0, bot: {}, bul: { puan: 800, coz: 0, seri: 0, enSeri: 0, i: {} }, gecmis: [], kupa: [], ozel: [], set: Object.assign({}, AYAR0), acik: null, turnuva: null, oda: null };
+const save = { v: 1, t: 0, ad: '', kimlik: '', giris: 0, puan: 800, enPuan: 800, mac: 0, g: 0, b: 0, m: 0, seri: 0, enSeri: 0, kayip: 0, bot: {}, bul: { puan: 800, coz: 0, seri: 0, enSeri: 0, i: {} }, gecmis: [], kupa: [], ozel: [], set: Object.assign({}, AYAR0), acik: null, turnuva: null, oda: null };
 const Kayit = {
   K: 'cicek-satranc-1', ref: null,
   al(d) { if (!d || typeof d !== 'object' || d.v !== 1) return; for (const k in save) if (d[k] !== undefined && (typeof d[k] === typeof save[k] || save[k] === null || d[k] === null)) save[k] = d[k]; save.set = Object.assign({}, AYAR0, d.set); save.bul = Object.assign({ puan: 800, coz: 0, seri: 0, enSeri: 0, i: {} }, d.bul); save.ad = temizAd(save.ad); if (!acikMi(save.set.renk)) save.set.renk = AYAR0.renk; if (!acikMi(save.set.takim)) save.set.takim = AYAR0.takim; },
@@ -94,7 +94,7 @@ const Oyun = {
     if ((this.tur === 'bot' || this.tur === 'net') && bnm != null) {
       const b = this.bot[karsi(this.ben)], rp = b ? b.puan : (q.puan && q.puan[karsi(this.ben)]) || 800; save.mac++; save[bnm === 1 ? 'g' : bnm ? 'b' : 'm']++; save.seri = bnm === 1 ? save.seri + 1 : 0; save.enSeri = Math.max(save.enSeri, save.seri);
       if (q.puanli && !this.yardim && this.o.gec.length > 1) { const k = save.mac <= 15 ? 48 : 28; fark = Math.round(k * (bnm - beklenen(save.puan, rp))); save.puan = Math.max(100, save.puan + fark); save.enPuan = Math.max(save.enPuan, save.puan); }
-      if (b) { const B = save.bot[b.id] || (save.bot[b.id] = { g: 0, b: 0, m: 0 }); if (!this.yardim && !q.avans) B[bnm === 1 ? 'g' : bnm ? 'b' : 'm']++; }
+      if (b) { save.kayip = bnm === 0 ? save.kayip + 1 : 0; const B = save.bot[b.id] || (save.bot[b.id] = { g: 0, b: 0, m: 0 }); if (!this.yardim && !q.avans) B[bnm === 1 ? 'g' : bnm ? 'b' : 'm']++; }
     }
     if (['bot', 'net', 'iki', 'turnuva'].includes(this.tur) && this.o.gec.length > 1) { save.gecmis.unshift({ t: Date.now(), w: q.ad.w, b: q.ad.b, s, n, ben: this.ben, fen: this.o.ilk === BASLA ? '' : this.o.ilk, h: this.o.uciler().join(' '), f: fark }); save.gecmis.length = Math.min(save.gecmis.length, 25); }
     save.acik = null; Kayit.yaz(); UI.tazele(); if (this.tur !== 'bulmaca') { const no = this.no; setTimeout(() => { if (no === this.no && this.o) UI.bitti(this.son, bnm, fark); }, 650); } if (q.bit) q.bit(s, n);

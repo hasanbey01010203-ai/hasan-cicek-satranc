@@ -6,8 +6,7 @@ const RENKLER = {
 };
 const TAKIMLAR = { klasik: ['Klasik', null, null], fildisi: ['Fildişi', ['#fff4dc', '#5a3a22'], ['#5b1f2c', '#2a0a12', '#f3d9c0']], mavi: ['Buz', ['#ffffff', '#24506e'], ['#21425c', '#0b1c2a', '#cfe6f5']] };
 // taşın altındaki yazı (ayarlardan kapanır)
-const TAS_YAZI = '<g font-family="sans-serif" font-size="5.3" font-weight="700" text-anchor="middle" stroke="#fff6ea" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"><text x="22.5" y="33.6" fill="#33101a">Hasan Taha mı</text><text x="22.5" y="38.9" fill="#33101a">tavuk mu?</text><text x="22.5" y="44.2" fill="#0b6a45">Cevap: Taha</text></g></svg>';
-function tasSvg(p, takim, yazisiz) { const s = tasCiz(p, takim); return save.set.yazi && !yazisiz ? s.replace('</svg>', TAS_YAZI) : s; }
+function tasSvg(p, takim) { return tasCiz(p, takim); }
 function tasCiz(p, takim) {
   let s = TAS_SVG[p]; const T = TAKIMLAR[takim || save.set.takim] || TAKIMLAR.klasik, w = p < 'a'; if (!T[1]) return s;
   if (w) return s.replace(/#fff\b/g, T[1][0]).replace(/#000\b/g, T[1][1]); return s.replace(/#ececec/g, '@').replace(/fill="#000"/g, `fill="${T[2][0]}"`).replace(/#000\b/g, T[2][1]).replace(/@/g, T[2][2]).replace('viewBox="0 0 45 45">', `viewBox="0 0 45 45" fill="${T[2][0]}">`);

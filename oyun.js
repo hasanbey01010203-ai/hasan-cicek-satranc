@@ -3,12 +3,12 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), $ = (s) => document.quer
 const temizAd = (s) => String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16);
 
 // ---------- kayıt: bu cihazda durur; Claude hesabı varsa kişiye özel buluta da yazılır
-const AYAR0 = { renk: 'bordo', takim: 'klasik', ucb: false, ses: true, anim: true, nokta: true, koord: true, cubuk: false, vezir: false, harf: 'tr', yazi: true, otoCevir: true };
+const AYAR0 = { renk: 'bordo', takim: 'klasik', ucb: false, ses: true, anim: true, nokta: true, koord: true, cubuk: false, vezir: false, harf: 'tr', otoCevir: true };
 const save = { v: 1, t: 0, ad: '', kimlik: '', giris: 0, puan: 800, enPuan: 800, mac: 0, g: 0, b: 0, m: 0, seri: 0, enSeri: 0, bot: {}, bul: { puan: 800, coz: 0, seri: 0, enSeri: 0, i: {} }, gecmis: [], kupa: [], set: Object.assign({}, AYAR0), acik: null, turnuva: null, oda: null };
 const Kayit = {
   K: 'cicek-satranc-1', ref: null,
   al(d) { if (!d || typeof d !== 'object' || d.v !== 1) return; for (const k in save) if (d[k] !== undefined && (typeof d[k] === typeof save[k] || save[k] === null || d[k] === null)) save[k] = d[k]; save.set = Object.assign({}, AYAR0, d.set); save.bul = Object.assign({ puan: 800, coz: 0, seri: 0, enSeri: 0, i: {} }, d.bul); save.ad = temizAd(save.ad); },
-  yukle() { try { this.al(JSON.parse(localStorage.getItem(this.K))); } catch (e) { /* kayıt yok */ } if (!save.kimlik) save.kimlik = 'k' + Math.random().toString(36).slice(2, 10); if (!save.ad) save.ad = 'Oyuncu ' + (100 + Math.floor(Math.random() * 900)); },
+  yukle() { try { this.al(JSON.parse(localStorage.getItem(this.K))); } catch (e) { /* kayıt yok */ } if (!save.kimlik) save.kimlik = 'k' + Math.random().toString(36).slice(2, 10); if (window.KRYZE_C && KRYZE_C.ad) save.ad = temizAd(KRYZE_C.ad) || save.ad; if (!save.ad) save.ad = 'Oyuncu ' + (100 + Math.floor(Math.random() * 900)); },
   yaz() { save.t = Date.now(); try { localStorage.setItem(this.K, JSON.stringify(save)); } catch (e) { /* dolu ya da kapalı */ } if (this.ref) { clearTimeout(this.z); this.z = setTimeout(() => this.bulut(), 1500); } },
   async bulut() { if (this.mesgul) { this.z = setTimeout(() => this.bulut(), 800); return; } this.mesgul = 1; try { const d = JSON.parse(JSON.stringify(save)); d.oda = null; d.acik = null; await this.ref.set(d); } catch (e) { /* bu cihazda duruyor */ } this.mesgul = 0; },
   async bagla() {
@@ -47,7 +47,7 @@ const Oyun = {
   basla(k) {
     if (!this.o || this.son && this.tur !== 'incele') return false; if (!this.sonda()) { this.git(this.P.length - 1); return false; } const p = this.o.b[k];
     if (this.sec >= 0 && this.sec !== k && this.hedef.includes(k)) { this.hamle(this.sec, k); return false; }
-    if (this.oynar()) { if (p && renk(p) === this.o.t) { if (this.sec === k) { this.birakSec = 1; } this.sec = k; this.hedef = this.o.hamleler(k).map((m) => m.t); UI.isaret(); UI.balon(k); return true; } this.temizle(); return false; }
+    if (this.oynar()) { if (p && renk(p) === this.o.t) { if (this.sec === k) { this.birakSec = 1; } this.sec = k; this.hedef = this.o.hamleler(k).map((m) => m.t); UI.isaret(); return true; } this.temizle(); return false; }
     // sıra rakipteyken ön hamle
     if (this.ben && this.ben !== 'iki' && !this.donuk && (this.tur === 'bot' || this.tur === 'net')) { if (this.sec >= 0 && k !== this.sec && this.o.b[this.sec]) { this.on = [this.sec, k]; this.sec = -1; UI.isaret(); return false; } this.on = null; if (p && renk(p) === this.ben) { this.sec = k; this.hedef = []; UI.isaret(); return true; } this.sec = -1; UI.isaret(); }
     return false;

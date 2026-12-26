@@ -14,7 +14,7 @@ python3 -m http.server 8000
 
 Sonra tarayıcıda `http://localhost:8000` aç. Dosyaya çift tıklayarak açınca bot motoru çalışmaz.
 
-Oda koduyla çevrimiçi oyun yalnızca oyunun Claude'daki sayfasında çalışır.
+Oda koduyla çevrimiçi oyun, sitenin kökündeki `online.js` ile çalışır.
 
 ## Lisans
 

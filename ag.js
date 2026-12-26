@@ -1,11 +1,11 @@
 'use strict';
 // Çevrimiçi oyun. Herkes odada kendi durumunu tam hâliyle duyurur (hamleler, saat, teklif); kaybolan mesaj sorun olmaz.
-const SOZLER = ['İyi oyunlar!', 'Güzel hamle!', 'Tebrikler!', 'Eyvah…', 'Acele etme, bekliyorum', 'Teşekkürler!', 'Bir daha oynayalım mı?', 'Taha mı tavuk mu?', 'Cevap: Taha'];
+const SOZLER = ['İyi oyunlar!', 'Güzel hamle!', 'Tebrikler!', 'Eyvah…', 'Acele etme, bekliyorum', 'Teşekkürler!', 'Bir daha oynayalım mı?', 'Şah geliyor!', 'Kolay gelsin'];
 const Ag = {
   oda: null, R: null, Tr: null, durum: '',
   k: (() => { try { let k = sessionStorage.getItem('satranc-k'); if (!k) { k = 'p' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('satranc-k', k); } return k; } catch (e) { return 'p' + Math.random().toString(36).slice(2, 10); } })(),
   async bagla() {   // null: bu görünümde çevrimiçi yok
-    if (this.oda) return this.oda; if (!window.claude || !claude.use) return null; const r = await Promise.race([claude.use('room'), new Promise((ok) => setTimeout(() => ok(null), 15000))]).catch(() => null); if (!r) return null;
+    if (this.oda) return this.oda; const B = window.claude && claude.use ? claude : window.KryzeOnline ? (this.lob = this.lob || KryzeOnline.lobi('satranc')) : null; if (!B) return null; const r = await Promise.race([B.use('room'), new Promise((ok) => setTimeout(() => ok(null), 15000))]).catch(() => null); if (!r) return null;
     this.oda = r; r.onPeers(() => { if (UI.ekran === 's-icerik' && UI.sayfa === 'oda') UI.masalar(); }, () => { this.oda = null; }); return r;
   },
   kod(t) { const H = 'ABCDEFGHJKLMNPRSUVYZ23456789'; let s = t ? 'T' : ''; while (s.length < 5) s += H[Math.floor(Math.random() * H.length)]; return s; },

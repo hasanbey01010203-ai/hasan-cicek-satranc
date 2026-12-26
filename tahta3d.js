@@ -48,14 +48,9 @@ const Tahta3 = {
     if (!this.r) { this.b = b.slice(); return; } const T = THREE, ani = hizli || !save.set.anim, Y = {}, bos = [], yeni = []; for (let k = 0; k < 64; k++) if (this.T[k]) { if (this.T[k].p === b[k]) Y[k] = this.T[k]; else bos.push([k, this.T[k]]); } for (let k = 0; k < 64; k++) if (b[k] && !Y[k]) yeni.push(k);
     for (const k of yeni) {
       let en = -1, ed = 99; bos.forEach(([q, t], i) => { const d = Math.hypot((q & 7) - (k & 7), (q >> 3) - (k >> 3)); if (t.p === b[k] && d < ed) { ed = d; en = i; } }); let t; const [x, z] = this.yer(k);
-      if (en >= 0) { t = bos.splice(en, 1)[0][1]; t.d = [t.m.position.x, t.m.position.z, x, z, performance.now(), 'nN'.includes(t.p) ? 0.9 : 0.16]; if (ani) { t.d = null; t.m.position.set(x, 0, z); } } else { const w = b[k] < 'a', m = new T.Mesh(this.G[b[k].toLowerCase()], w ? this.mW : this.mB); m.castShadow = m.receiveShadow = true; m.scale.setScalar(0.98); if (!w) m.rotation.y = Math.PI; m.position.set(x, 0, z); this.etiket(m); this.tG.add(m); t = { p: b[k], m }; } t.m.userData.k = k; Y[k] = t;
+      if (en >= 0) { t = bos.splice(en, 1)[0][1]; t.d = [t.m.position.x, t.m.position.z, x, z, performance.now(), 'nN'.includes(t.p) ? 0.9 : 0.16]; if (ani) { t.d = null; t.m.position.set(x, 0, z); } } else { const w = b[k] < 'a', m = new T.Mesh(this.G[b[k].toLowerCase()], w ? this.mW : this.mB); m.castShadow = m.receiveShadow = true; m.scale.setScalar(0.98); if (!w) m.rotation.y = Math.PI; m.position.set(x, 0, z); this.tG.add(m); t = { p: b[k], m }; } t.m.userData.k = k; Y[k] = t;
     }
     for (const [, t] of bos) { if (ani) this.tG.remove(t.m); else { t.m.userData.k = null; setTimeout(() => { this.tG.remove(t.m); this.uyan(); }, 190); } } this.T = Y; this.b = b.slice(); this.uyan();
-  },
-  // taşın önünde ve arkasında yazılı şerit
-  etiket(m) {
-    if (!save.set.yazi) return; const T = THREE; if (!this.eg) { const q = document.createElement('canvas'); q.width = 512; q.height = 200; const c = q.getContext('2d'); c.fillStyle = '#f3dfc4'; c.fillRect(0, 0, 512, 200); c.textAlign = 'center'; c.font = '700 33px sans-serif'; c.fillStyle = '#33101a'; c.fillText('Hasan Taha mı tavuk mu?', 256, 78); c.font = '700 62px sans-serif'; c.fillStyle = '#0b6a45'; c.fillText('Cevap: Taha', 256, 156); const t = new T.CanvasTexture(q); t.encoding = T.sRGBEncoding; t.anisotropy = 8; this.eg = new T.CylinderGeometry(0.36, 0.42, 0.25, 20, 1, true, -0.95, 1.9).translate(0, 0.14, 0); this.em = new T.MeshStandardMaterial({ map: t, roughness: 0.7 }); }
-    for (const a of [0, Math.PI]) { const e = new T.Mesh(this.eg, this.em); e.rotation.y = a; m.add(e); }
   },
   cevir(ters) { this.ters = ters; this.hedefA = ters ? Math.PI : 0; this.e = 0.92; this.uyan(); },
   isaret(I) {

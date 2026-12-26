@@ -36,7 +36,7 @@ const Oyun = {
     this.dur(); this.q = q; this.tur = q.tur; this.ben = q.ben; this.bot = q.bot || {}; this.o = new Satranc(q.fen); this.P = [{ b: this.o.b.slice(), m: null }]; this.son = null; this.sec = -1; this.hedef = []; this.on = null; this.yardim = !!q.yardim; this.kotu = 0; this.not = null; this.teklifte = 0; this.berSon = -99;
     this.saat = q.dk ? { w: q.dk * 60000, b: q.dk * 60000 } : null; if (this.saat && q.saat) Object.assign(this.saat, q.saat); this.ek = (q.ek || 0) * 1000;
     for (const h of q.hamle || []) { if (!this.o.oyna(h)) break; this.it(); } this.bak = this.P.length - 1; this.donuk = !!q.donuk; UI.ters = q.ters != null ? q.ters : this.ben === 'b'; UI.okL = [];
-    this.t0 = performance.now(); this.z = setInterval(() => this.tik(), 100); UI.oyunAc(); if (!(q.hamle || []).length) Ses.cal('basla'); const d = this.o.durum(); if (d && !q.incele) this.bit(d.s, d.n); else this.sira();
+    this.t0 = performance.now(); this.z = setInterval(() => this.tik(), 100); UI.oyunAc(); if (!this.uc3 && window.KRYZE_C && KRYZE_C.cihaz === 'pc' && KRYZE_C.guc) { this.uc3 = 1; if (!Tahta3.acik) UI.I.uc(); } if (!(q.hamle || []).length) Ses.cal('basla'); const d = this.o.durum(); if (d && !q.incele) this.bit(d.s, d.n); else this.sira();
   },
   dur() { this.no++; clearInterval(this.z); clearInterval(this.oynat); this.oynat = 0; Motor.iptal(); this.dusun = false; },
   kapat() { this.dur(); this.o = null; this.tur = ''; },

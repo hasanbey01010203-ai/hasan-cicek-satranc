@@ -3,8 +3,10 @@
 const TAS_AD = { p: 'piyon', n: 'at', b: 'fil', r: 'kale', q: 'vezir', k: 'şah' };
 const RENKLER = {
   bordo: ['#f1ddc7', '#a14a58', 'Bordo'], ceviz: ['#ecd2a6', '#9a6237', 'Ceviz'], turnuva: ['#ecedd1', '#6f9452', 'Turnuva'], deniz: ['#dde8ee', '#5687a8', 'Deniz'], gri: ['#d9d9dc', '#7d7f88', 'Granit'], gece: ['#a99fc6', '#584a86', 'Gece'],
+  altin: ['#f7e6b0', '#b8892b', 'Altın'], zumrut: ['#d9efe0', '#1f7a5a', 'Zümrüt'], // Kryze mağazasından alınır
 };
-const TAKIMLAR = { klasik: ['Klasik', null, null], fildisi: ['Fildişi', ['#fff4dc', '#5a3a22'], ['#5b1f2c', '#2a0a12', '#f3d9c0']], mavi: ['Buz', ['#ffffff', '#24506e'], ['#21425c', '#0b1c2a', '#cfe6f5']] };
+const TAKIMLAR = { klasik: ['Klasik', null, null], fildisi: ['Fildişi', ['#fff4dc', '#5a3a22'], ['#5b1f2c', '#2a0a12', '#f3d9c0']], mavi: ['Buz', ['#ffffff', '#24506e'], ['#21425c', '#0b1c2a', '#cfe6f5']], altintas: ['Altın ve gümüş', ['#f5cf5a', '#5a3b08'], ['#5d6672', '#1b2027', '#eef2f6']] };
+const OZEL = ['altin', 'zumrut', 'altintas'], acikMi = (k) => !OZEL.includes(k) || save.ozel.includes(k);
 // taşın altındaki yazı (ayarlardan kapanır)
 function tasSvg(p, takim) { return tasCiz(p, takim); }
 function tasCiz(p, takim) {
